@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'upload.dart';
 import 'history.dart';
 import 'coach.dart';
+import 'weather.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -15,6 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _pages = [
     const HomePage(),
+    const WeatherPage(),
     const HistoryPage(),
     const CoachPage(),
   ];
@@ -23,17 +25,22 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI Nutrition'),
+        title: const Text('AI Nutrition + Weather'),
         centerTitle: true,
       ),
       body: _pages[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
+        type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Bosh sahifa',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.cloud),
+            label: 'Hava',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.history),

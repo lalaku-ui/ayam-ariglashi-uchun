@@ -50,4 +50,36 @@ class ApiService {
       throw Exception('Chat API xatosi: $e');
     }
   }
+
+  static Future<Map<String, dynamic>> havaOlish(double lat, double lon) async {
+    try {
+      final uri = Uri.parse('$baseUrl/weather/current')
+          .replace(queryParameters: {'lat': '$lat', 'lon': '$lon'});
+      final response = await http.get(uri);
+
+      if (response.statusCode == 200) {
+        return json.decode(response.body) as Map<String, dynamic>;
+      } else {
+        throw Exception('Hava ma\'lumotlari xatosi: ${response.statusCode}');
+      }
+    } catch (e) {
+      throw Exception('Hava API xatosi: $e');
+    }
+  }
+
+  static Future<Map<String, dynamic>> prognozOlish(double lat, double lon) async {
+    try {
+      final uri = Uri.parse('$baseUrl/weather/forecast')
+          .replace(queryParameters: {'lat': '$lat', 'lon': '$lon'});
+      final response = await http.get(uri);
+
+      if (response.statusCode == 200) {
+        return json.decode(response.body) as Map<String, dynamic>;
+      } else {
+        throw Exception('Prognoz xatosi: ${response.statusCode}');
+      }
+    } catch (e) {
+      throw Exception('Prognoz API xatosi: $e');
+    }
+  }
 }
